@@ -84,3 +84,17 @@ remplacer `vat`. Mais `vat` est lui-même un objet, et seule sa référence est
 gelée, pas son contenu. L'objet { rate: 0.2 } n'est pas gelé, donc
 `config.vat.rate` reste modifiable.
 */
+
+
+//Exercice 1.3
+
+//1.
+const scores = [12, 18, 7, 15];
+const ascending = scores.toSorted((a, b) => a - b);
+
+// 2.
+const descending = scores.toSorted((a, b) => b - a);;
+
+console.log(ascending);  // [7, 12, 15, 18]
+console.log(descending); // [18, 15, 12, 7]
+console.log(scores);     // [12, 18, 7, 15]
