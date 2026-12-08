@@ -41,5 +41,46 @@ Pour une vraie copie immuable, il faut recopier chaque niveau imbriqué
 que l'on modifie, d'où le second spread sur `address`.
 */
 
- 
 
+
+//Exercice 1.2
+
+//1.
+type product = {readonly id:number, readonly name:string, readonly price:number};
+
+//2.
+const produit:product = {id: 2, name: "Ps5", price: 500};
+
+produit.price = 200;
+/*
+Erreur TypeScript :
+51:9 - error TS2540: Cannot assign to 'price' because it is a read-only property.
+51 produit.price = 200;
+*/
+
+//3.
+const config = Object.freeze({ currency: "EUR", vat: { rate: 0.2 } });
+
+//4.
+try {
+  (config as any).currency = "USD";
+} catch (e) {
+  console.log(e);
+}
+console.log(config.currency);
+/*
+Resultat:
+TypeError: Cannot assign to read only property 'currency' of object '#<Object>'
+*/
+
+//5.
+config.vat.rate = 0.25;
+console.log(config.vat.rate); //0.25
+/*
+Réponse :
+Object.freeze est superficiel (shallow) : il ne gèle que le premier niveau
+de l'objet. `config` est gelé, donc on ne peut plus modifier `currency` ni
+remplacer `vat`. Mais `vat` est lui-même un objet, et seule sa référence est
+gelée, pas son contenu. L'objet { rate: 0.2 } n'est pas gelé, donc
+`config.vat.rate` reste modifiable.
+*/
