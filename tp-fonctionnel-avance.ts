@@ -11,15 +11,15 @@ type Student = {
   readonly name: string;
   readonly address: {
     readonly city: string;
-    readonly zip: number;
+    readonly zip: string;
   };
 };
 
-const moveTo = (student:Student, city:string, zip:number) 
-:student => ({
-    ...student
-    adress: return student{ ...student.adress,city,zip }
-})
+const moveTo = (student:Student, city:string, zip:string) 
+:Student => ({
+    ...student,
+    address: { ...student.address, city, zip }
+});
 
 
 const moved = moveTo(student, "Lyon", "69001");
@@ -40,3 +40,6 @@ La fonction deviendrait impure (effet de bord sur son argument) et le test
 Pour une vraie copie immuable, il faut recopier chaque niveau imbriqué
 que l'on modifie, d'où le second spread sur `address`.
 */
+
+ 
+
