@@ -98,3 +98,52 @@ const descending = scores.toSorted((a, b) => b - a);;
 console.log(ascending);  // [7, 12, 15, 18]
 console.log(descending); // [18, 15, 12, 7]
 console.log(scores);     // [12, 18, 7, 15]
+
+
+//====Partie-2====
+
+/*
+1.
+  - Lecture de l'horloge : new Date().getDay() dépend d'un état extérieur à
+    la fonction (l'heure du système). Le résultat change selon le jour où on
+    l'appelle, même avec le même `price`.
+  - Écriture dans la console : console.log affiche quelque chose à l'écran,
+    ce qui est une action visible hors de la fonction.
+*/
+
+
+//2.
+function finalPrice(price: number, day: number): number {
+    const discount = day === 3 ? 0.1 : 0;
+    return price * (1 - discount);
+}
+
+//3.
+function displayPrice(price: number): void {
+    const day = new Date().getDay();
+    console.log(finalPrice(price, day));
+}
+
+//4.
+console.log(finalPrice(100, 3)); //90
+console.log(finalPrice(100, 1)); //100
+
+/*
+Réponse :
+finalPrice est pure : son résultat ne dépend que de ses arguments. On peut
+donc la tester avec n'importe quel jour (3 pour mercredi, 1 pour lundi...)
+et obtenir un résultat toujours identique, quand on veut et sans rien
+préparer.
+
+La version d'origine lisait l'horloge elle-même : pour tester la remise du
+mercredi, il fallait attendre un mercredi ou simuler la date du système, et
+le même test pouvait réussir un jour et échouer le lendemain. De plus,
+elle affichait le résultat au lieu de le retourner, donc il fallait
+intercepter la console pour vérifier la valeur.
+
+Avec la version séparée, les effets de bord (horloge, affichage) sont
+confinés à displayPrice, une fine couche non testée, et toute la logique
+est dans la fonction pure.
+*/
+
+
