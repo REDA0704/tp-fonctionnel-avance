@@ -329,3 +329,20 @@ reverse(s)
   - Cas récursif : reverse(s.slice(1)) + s[0], on inverse tout sauf le premier
     caractère, puis on place ce premier caractère à la fin.
 */
+
+
+//====Partie-7====
+//Exercice 7.1 :
+
+function* multiplesOf(n: number): Generator<number> {
+  let k = 1;
+  while (true) {
+    yield n * k;
+    k = k + 1;
+  }
+}
+
+const gen = multiplesOf(7);
+console.log(gen.next().value); // 7
+console.log(gen.next().value); // 14
+console.log(gen.next().value); // 21
