@@ -207,3 +207,17 @@ const volumeC = (length: number) => (width: number) => (height: number): number 
   length * width * height;
 
 console.log(volumeC(2)(3)(4)); // 24
+
+
+//Exercice 4.2 : Spécialiser une fonction
+
+//1.
+const addVat = (rate: number) => (price: number): number =>
+  price * (1 + rate);
+
+//2.
+const addVat20 = addVat(0.2);
+const addVat55 = addVat(0.055);
+
+console.log(addVat20(100)); // 120
+console.log(addVat55(100)); // 105.5
