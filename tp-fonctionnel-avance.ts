@@ -221,3 +221,21 @@ const addVat55 = addVat(0.055);
 
 console.log(addVat20(100)); // 120
 console.log(addVat55(100)); // 105.5
+
+
+//Exercice 4.3
+const between = (min: number) => (max: number) => (x: number): boolean =>
+  x >= min && x <= max;
+
+const roundTo = (decimals: number) => (x: number): number => {
+  const factor = 10 ** decimals;
+  return Math.round(x * factor) / factor;
+};
+
+const measures = [8.27, 12.345, 19.99, 25.1, 10.04];
+
+const result = measures
+  .filter(between(10)(20))
+  .map(roundTo(1));
+
+console.log(result); // [12.3, 20, 10]
