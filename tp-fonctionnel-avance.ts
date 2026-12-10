@@ -161,3 +161,38 @@ const evening = makeGreeting("Bonsoir");
 
 console.log(hello("Alice"));  // "Bonjour Alice !"
 console.log(evening("Bob"));  // "Bonsoir Bob !"
+
+
+//Exercice 3.2
+
+function makeCounter() {
+  let count = 0; // privée : visible seulement à l'intérieur de makeCounter
+
+  return {
+    increment: (): void => {
+      count = count + 1;
+    },
+    reset: (): void => {
+      count = 0;
+    },
+    value: (): number => count,
+  };
+}
+
+const c = makeCounter();
+c.increment();
+c.increment();
+console.log(c.value()); // 2
+c.reset();
+console.log(c.value()); // 0
+
+/*
+Réponse :
+Non. Une fonction pure donne toujours la même sortie pour la même entrée et
+n'a aucun effet de bord. increment ne prend aucun argument et ne retourne
+rien, mais elle modifie la variable `count` qui est en dehors d'elle (dans la
+closure) : c'est un effet de bord (mutation d'un état). De plus, son effet
+dépend de l'état précédent : le premier appel fait passer count de 0 à 1,
+le deuxième de 1 à 2. Le même appel increment() n'a donc pas toujours le même
+résultat.
+*/
