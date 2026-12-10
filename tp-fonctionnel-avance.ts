@@ -147,3 +147,17 @@ est dans la fonction pure.
 */
 
 
+//====Partie-3====
+
+//Exercice 3.1
+function makeGreeting(formula: string): (name: string) => string {
+  return function (name: string): string {
+    return `${formula} ${name} !`;
+  };
+}
+
+const hello = makeGreeting("Bonjour");
+const evening = makeGreeting("Bonsoir");
+
+console.log(hello("Alice"));  // "Bonjour Alice !"
+console.log(evening("Bob"));  // "Bonsoir Bob !"
