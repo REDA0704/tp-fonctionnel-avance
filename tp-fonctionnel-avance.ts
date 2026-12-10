@@ -524,3 +524,67 @@ console.log(showWithdraw(withdraw(100, 150))); // "Erreur : Solde insuffisant"
 Règle : Option quand on veut juste savoir "il y a une valeur ou non", Result
 quand on veut savoir "pourquoi ça a échoué".
 */
+
+
+//====Partie-Bonus====
+type CartLine = { readonly productId: number; readonly quantity: number };
+
+const cart: readonly CartLine[] = [
+  { productId: 1, quantity: 2 },
+  { productId: 3, quantity: 1 },
+  { productId: 7, quantity: 1 }, // produit inexistant
+];
+
+//1.
+
+// Total d'une ligne : Option, car le produit peut ne pas exister
+const lineTotal = (line: CartLine): Option<number> => {
+  const product = findProduct(line.productId);
+  return product.kind === "some"
+    ? some(product.value.price * line.quantity)
+    : none;
+};
+
+// Garde de type : ne garde que les cas "some"
+const isSome = <T>(o: Option<T>): o is Extract<Option<T>, { kind: "some" }> =>
+  o.kind === "some";
+
+const cartTotal = (lines: readonly CartLine[]): number =>
+  lines
+    .map(lineTotal)
+    .filter(isSome)
+    .reduce((sum, o) => sum + o.value, 0);
+
+const total = cartTotal(cart);
+console.log(total); // 287
+
+//2.
+const round2 = (x: number): number => Math.round(x * 100) / 100;
+
+const applyPromo = (total: number, code: string): Result<number, string> => {
+  switch (code) {
+    case "MOINS10":
+      return { ok: true, value: round2(total * 0.9) };
+    case "MOINS20":
+      return total > 200
+        ? { ok: true, value: round2(total * 0.8) }
+        : { ok: false, error: "Total insuffisant pour MOINS20" };
+    default:
+      return { ok: false, error: "Code inconnu" };
+  }
+};
+
+//3.
+const showTotal = (res: Result<number, string>): string =>
+  res.ok ? `Total final : ${res.value} €` : `Erreur : ${res.error}`;
+
+console.log(applyPromo(total, "MOINS10")); // { ok: true, value: 258.3 }
+console.log(applyPromo(total, "MOINS20")); // { ok: true, value: 229.6 }
+console.log(applyPromo(total, "PROMO"));   // { ok: false, error: "Code inconnu" }
+
+["MOINS10", "MOINS20", "PROMO"].forEach(code =>
+  console.log(`${code} → ${showTotal(applyPromo(total, code))}`)
+);
+// MOINS10 → Total final : 258.3 €
+// MOINS20 → Total final : 229.6 €
+// PROMO → Erreur : Code inconnu
