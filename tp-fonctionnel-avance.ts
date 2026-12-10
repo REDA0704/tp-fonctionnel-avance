@@ -282,10 +282,21 @@ alors que l'imbrication est liée à une valeur précise (title).
 */
 
 //====Partie-6====
-//Exercice 6.1 : Puissance
+//Exercice 6.1 :
 
 const power = (base: number, exponent: number): number =>
   exponent === 0 ? 1 : base * power(base, exponent - 1);
 
 console.log(power(2, 10)); // 1024
 console.log(power(5, 0));  // 1
+
+
+//Exercice 6.2
+
+const countIf = <T>(list: readonly T[], predicate: (x: T) => boolean): number => {
+  if (list.length === 0) return 0;
+  const [head, ...tail] = list;
+  return (predicate(head) ? 1 : 0) + countIf(tail, predicate);
+};
+
+console.log(countIf([3, 8, 12, 5, 20], x => x > 6)); // 3
