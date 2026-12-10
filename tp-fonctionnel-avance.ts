@@ -280,3 +280,12 @@ c'est source d'erreurs de parenthèses et d'ordre. De plus, pipe produit une
 fonction réutilisable (slugify) qu'on peut appliquer à n'importe quel titre,
 alors que l'imbrication est liée à une valeur précise (title).
 */
+
+//====Partie-6====
+//Exercice 6.1 : Puissance
+
+const power = (base: number, exponent: number): number =>
+  exponent === 0 ? 1 : base * power(base, exponent - 1);
+
+console.log(power(2, 10)); // 1024
+console.log(power(5, 0));  // 1
