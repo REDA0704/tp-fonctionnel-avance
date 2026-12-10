@@ -196,3 +196,14 @@ dépend de l'état précédent : le premier appel fait passer count de 0 à 1,
 le deuxième de 1 à 2. Le même appel increment() n'a donc pas toujours le même
 résultat.
 */
+
+//====Partie-4====
+//Exercice 4.1 : Curryfier
+
+const volume = (length: number, width: number, height: number) =>
+  length * width * height;
+
+const volumeC = (length: number) => (width: number) => (height: number): number =>
+  length * width * height;
+
+console.log(volumeC(2)(3)(4)); // 24
