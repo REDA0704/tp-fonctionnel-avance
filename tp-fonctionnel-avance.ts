@@ -432,3 +432,95 @@ compile plus, et l'erreur nous signale à la compilation le cas oublié.
 `as any`), assertNever lève une erreur au lieu de renvoyer un résultat faux
 sans rien dire.
 */
+
+
+//====Partie-9====
+const catalog: readonly Product[] = [
+  { id: 1, name: "Clavier", price: 49 },
+  { id: 2, name: "Souris", price: 25 },
+  { id: 3, name: "Écran", price: 189 },
+];
+
+//Exercice 9.1 :
+
+//1.
+type Option<T> =
+  | { readonly kind: "some"; readonly value: T }
+  | { readonly kind: "none" };
+
+const some = <T>(value: T): Option<T> => ({ kind: "some", value });
+const none: Option<never> = { kind: "none" };
+
+//2.
+const findProduct = (id: number): Option<Product> => {
+  const found = catalog.find(p => p.id === id);
+  return found === undefined ? none : some(found);
+};
+
+//3.
+const describe = (id: number): string => {
+  const result = findProduct(id);
+  return result.kind === "some"
+    ? `${result.value.name} : ${result.value.price} €`
+    : `Produit ${id} introuvable`;
+};
+
+console.log(describe(2));  // "Souris : 25 €"
+console.log(describe(42)); // "Produit 42 introuvable"
+
+/*
+Erreur TypeScript :
+error TS2339: Property 'value' does not exist on type 'Option<Product>'.
+  Property 'value' does not exist on type '{ readonly kind: "none"; }'.
+
+Réponse :
+Option<Product> est soit "some" (avec une propriété value), soit "none" (sans
+value). TypeScript refuse d'accéder à `value` tant qu'on n'a pas vérifié, avec
+un test sur `kind`, qu'on est dans le cas "some". C'est une bonne chose car
+l'oubli du cas "produit introuvable" est détecté à la compilation, et non pas
+par un crash en production (du genre "Cannot read properties of undefined").
+Le type oblige à traiter explicitement l'absence de valeur.
+*/
+
+//Exercice 9.2
+
+type Result<T, E> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: E };
+
+const withdraw = (balance: number, amount: number): Result<number, string> => {
+  if (amount <= 0) return { ok: false, error: "Montant invalide" };
+  if (amount > balance) return { ok: false, error: "Solde insuffisant" };
+  return { ok: true, value: balance - amount };
+};
+
+console.log(withdraw(100, 30));  // { ok: true, value: 70 }
+console.log(withdraw(100, -5));  // { ok: false, error: "Montant invalide" }
+console.log(withdraw(100, 150)); // { ok: false, error: "Solde insuffisant" }
+
+// Affichage selon le résultat
+const showWithdraw = (res: Result<number, string>): string =>
+  res.ok ? `Nouveau solde : ${res.value} €` : `Erreur : ${res.error}`;
+
+console.log(showWithdraw(withdraw(100, 30)));  // "Nouveau solde : 70 €"
+console.log(showWithdraw(withdraw(100, 150))); // "Erreur : Solde insuffisant"
+
+/*
+- Chercher un utilisateur par son e-mail : Option.
+  Il n'y a qu'un seul "échec" possible : l'utilisateur n'existe pas. Son
+  absence est une situation normale, et il n'y a aucune explication à
+  transmettre. On a soit un utilisateur, soit rien.
+
+- Convertir une saisie utilisateur en date : Result.
+  La conversion peut échouer pour plusieurs raisons différentes (format
+  incorrect, date inexistante comme le 31/02, champ vide...). Il faut donc
+  porter la raison de l'échec pour pouvoir afficher un message précis à
+  l'utilisateur, ce que Result permet avec son champ error.
+
+- Lire le premier élément d'une liste : Option.
+  Le seul échec possible est que la liste soit vide. Il n'y a pas de raison
+  à expliquer : soit il y a un premier élément, soit il n'y en a pas.
+
+Règle : Option quand on veut juste savoir "il y a une valeur ou non", Result
+quand on veut savoir "pourquoi ça a échoué".
+*/
