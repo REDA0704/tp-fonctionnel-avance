@@ -239,3 +239,44 @@ const result = measures
   .map(roundTo(1));
 
 console.log(result); // [12.3, 20, 10]
+
+
+//====Partie-5====
+//1.
+const trim = (s: string): string => s.trim();
+const lower = (s: string): string => s.toLowerCase();
+const dashes = (s: string): string => s.replace(/\s+/g, "-");
+
+const title = "  Programmation Fonctionnelle  ";
+
+//2.
+console.log(dashes(lower(trim(title)))); // "programmation-fonctionnelle"
+
+//3.
+const pipe =
+  <T>(...fns: Array<(x: T) => T>) =>
+  (x: T): T =>
+    fns.reduce((acc, f) => f(acc), x);
+
+const slugify = pipe(trim, lower, dashes);
+console.log(slugify(title)); // "programmation-fonctionnelle"
+
+//4.
+const removeAccents = (s: string): string =>
+  s.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+
+const slugifyAccents = pipe(trim, lower, removeAccents, dashes);
+console.log(slugifyAccents("  Évaluation Paresseuse  ")); // "evaluation-paresseuse"
+
+/*
+Réponse :
+La version avec pipe. Pour ajouter une étape, il suffit d'insérer le nom de la
+fonction dans la liste, à l'endroit voulu : pipe(trim, lower, removeAccents,
+dashes). Avec l'imbrication, il faut réécrire l'expression en ajoutant un appel
+et une parenthèse : dashes(removeAccents(lower(trim(title)))), et la lecture se
+fait de l'intérieur vers l'extérieur, donc à l'envers de l'ordre d'exécution
+(trim s'exécute en premier mais s'écrit en dernier). Plus il y a d'étapes, plus
+c'est source d'erreurs de parenthèses et d'ordre. De plus, pipe produit une
+fonction réutilisable (slugify) qu'on peut appliquer à n'importe quel titre,
+alors que l'imbrication est liée à une valeur précise (title).
+*/
