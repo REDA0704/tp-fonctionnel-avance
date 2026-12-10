@@ -375,3 +375,60 @@ tant qu'on continue de demander des valeurs.
 Le programme tournerait à l'infini si on consommait multiplesOf en entier,
 par exemple avec [...multiplesOf(3)].
 */
+
+
+//====Partie-8====
+//Exercice 8.1 : Formes géométriques
+
+type Shape =
+  | { readonly kind: "circle"; readonly radius: number }
+  | { readonly kind: "rectangle"; readonly width: number; readonly height: number }
+  | { readonly kind: "triangle"; readonly base: number; readonly height: number };
+
+const assertNever = (x: never): never => {
+  throw new Error(`Cas non géré : ${JSON.stringify(x)}`);
+};
+
+const area = (shape: Shape): number => {
+  switch (shape.kind) {
+    case "circle":
+      return Math.PI * shape.radius ** 2;
+    case "rectangle":
+      return shape.width * shape.height;
+    case "triangle":
+      return (shape.base * shape.height) / 2;
+    default:
+      return assertNever(shape);
+  }
+};
+
+console.log(area({ kind: "rectangle", width: 4, height: 5 })); // 20
+console.log(area({ kind: "triangle", base: 6, height: 3 }));   // 9
+
+
+//Exercice 8.2 :
+
+console.log(area({ kind: "square", side: 4 })); // 16
+
+/*
+Erreur TypeScript obtenue après l'ajout de "square" au type Shape,
+avant de modifier area :
+error TS2345: Argument of type '{ readonly kind: "square"; readonly side: number; }'
+is not assignable to parameter of type 'never'.
+
+Correction : ajout du cas `case "square": return shape.side ** 2;` dans area.
+*/
+
+
+/*
+Réponse :
+assertNever sert à garantir que le switch traite tous les cas possibles
+(exhaustivité). Dans le default, TypeScript a éliminé tous les cas déjà
+traités, donc `shape` devrait avoir le type `never` (aucune valeur possible).
+Si on ajoute un nouveau cas au type Shape sans mettre à jour area, `shape`
+n'est plus de type never dans le default : l'appel assertNever(shape) ne
+compile plus, et l'erreur nous signale à la compilation le cas oublié.
+À l'exécution, si une valeur invalide arrivait quand même (par exemple via
+`as any`), assertNever lève une erreur au lieu de renvoyer un résultat faux
+sans rien dire.
+*/
