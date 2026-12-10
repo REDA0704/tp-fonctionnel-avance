@@ -300,3 +300,32 @@ const countIf = <T>(list: readonly T[], predicate: (x: T) => boolean): number =>
 };
 
 console.log(countIf([3, 8, 12, 5, 20], x => x > 6)); // 3
+
+
+//Exercice 6.3 : Inverser une chaîne
+
+const reverse = (s: string): string =>
+  s === "" ? "" : reverse(s.slice(1)) + s[0];
+
+console.log(reverse("kayak"));  // "kayak"
+console.log(reverse("lambda")); // "adbmal"
+
+/*
+power(base, exponent)
+  - Cas de base : exponent === 0, on retourne 1 (tout nombre puissance 0 vaut 1).
+  - Cas récursif : base * power(base, exponent - 1), on se ramène à un
+    exposant plus petit d'une unité.
+
+countIf(list, predicate)
+  - Cas de base : list.length === 0, on retourne 0 (une liste vide ne contient
+    aucun élément qui vérifie la condition).
+  - Cas récursif : (predicate(head) ? 1 : 0) + countIf(tail, predicate), on
+    traite le premier élément, puis on rappelle la fonction sur le reste de la
+    liste, plus courte d'un élément.
+
+reverse(s)
+  - Cas de base : s === "", on retourne "" (une chaîne vide est sa propre
+    inversion).
+  - Cas récursif : reverse(s.slice(1)) + s[0], on inverse tout sauf le premier
+    caractère, puis on place ce premier caractère à la fin.
+*/
