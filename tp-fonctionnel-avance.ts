@@ -346,3 +346,32 @@ const gen = multiplesOf(7);
 console.log(gen.next().value); // 7
 console.log(gen.next().value); // 14
 console.log(gen.next().value); // 21
+
+
+//Exercice 7.2
+function* take<T>(iterable: Iterable<T>, n: number): Generator<T> {
+  if (n <= 0) return;
+  let count = 0;
+  for (const value of iterable) {
+    yield value;
+    count = count + 1;
+    if (count >= n) return;
+  }
+}
+
+const firstFiveMultiplesOf3 = [...take(multiplesOf(3), 5)];
+console.log(firstFiveMultiplesOf3); // [3, 6, 9, 12, 15]
+
+/*
+Réponse :
+Un générateur est paresseux : multiplesOf ne calcule une valeur que lorsqu'on
+la lui demande (next()), puis il se met en pause au yield. Sa boucle infinie
+n'avance donc que d'un tour par demande.
+take ne demande que n valeurs : après la n-ième, il se termine (return) et
+n'interroge plus multiplesOf, qui reste en pause pour toujours. Le tableau
+est construit en consommant take, qui est fini, et non multiplesOf directement.
+La boucle infinie existe seulement "en puissance" : elle ne s'exécute que
+tant qu'on continue de demander des valeurs.
+Le programme tournerait à l'infini si on consommait multiplesOf en entier,
+par exemple avec [...multiplesOf(3)].
+*/
